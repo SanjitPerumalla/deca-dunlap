@@ -81,11 +81,26 @@ onUnmounted(() => {
   transform: translate3d(-200px, -200px, 0);
 }
 
+/* Glowing aura, pulsing independently of the JS-driven position tracking so
+   it never touches the mousemove hot path. */
+.cursor-diamond::before {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 169, 97, 0.55), rgba(201, 169, 97, 0.2) 45%, transparent 72%);
+  filter: blur(5px);
+  animation: cursor-aura-pulse 2.2s ease-in-out infinite;
+  z-index: -1;
+}
+
 .cursor-logo {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 2px 8px rgba(0, 48, 92, 0.35));
+  filter:
+    drop-shadow(0 0 10px rgba(201, 169, 97, 0.85))
+    drop-shadow(0 2px 8px rgba(0, 48, 92, 0.4));
   animation: cursor-spin 7s linear infinite;
 }
 
@@ -93,8 +108,14 @@ onUnmounted(() => {
   to { transform: rotate(360deg); }
 }
 
+@keyframes cursor-aura-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cursor-logo { animation: none; }
+  .cursor-diamond::before { animation: none; }
 }
 
 /* ── Full-screen spotlight ─────────────────────────────────────────────────── */
