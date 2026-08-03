@@ -17,7 +17,7 @@ let cursorQueued = false
 function applyCursor() {
   cursorQueued = false
   if (cursorEl.value) {
-    cursorEl.value.style.transform = `translate3d(${mouseX - 9}px, ${mouseY - 9}px, 0) rotate(45deg)`
+    cursorEl.value.style.transform = `translate3d(${mouseX - 15}px, ${mouseY - 15}px, 0)`
   }
   if (spotlightEl.value) {
     spotlightEl.value.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`
@@ -48,8 +48,10 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <!-- Diamond cursor -->
-  <div ref="cursorEl" class="cursor-diamond"></div>
+  <!-- Spinning DECA logo cursor -->
+  <div ref="cursorEl" class="cursor-diamond">
+    <img src="/photos/deca-logo.png" alt="" class="cursor-logo" />
+  </div>
 
   <!-- Mouse-follow spotlight -->
   <div ref="spotlightEl" class="spotlight"></div>
@@ -71,14 +73,28 @@ onUnmounted(() => {
   position: fixed;
   top: 0;
   left: 0;
-  width: 18px;
-  height: 18px;
-  border: 2px solid var(--gold);
-  background: rgba(201, 169, 97, 0.15);
+  width: 30px;
+  height: 30px;
   pointer-events: none;
   z-index: 99999;
   will-change: transform;
   transform: translate3d(-200px, -200px, 0);
+}
+
+.cursor-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(0, 48, 92, 0.35));
+  animation: cursor-spin 7s linear infinite;
+}
+
+@keyframes cursor-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-logo { animation: none; }
 }
 
 /* ── Full-screen spotlight ─────────────────────────────────────────────────── */

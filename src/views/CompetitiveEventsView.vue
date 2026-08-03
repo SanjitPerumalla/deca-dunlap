@@ -76,34 +76,39 @@
       </div>
     </section>
 
-    <section class="section pathway-section">
+    <section class="section pathway-section" data-scroll-pin>
       <div class="pathway-bg" data-parallax="0.05"></div>
-      <div class="container">
-        <h2 class="section-title reveal">The Path to ICDC</h2>
-        <div class="divider"></div>
-        <div class="pathway">
-          <div class="pathway-step reveal delay-1">
-            <span class="pathway-num">1</span>
-            <h4>Chapter Meetings</h4>
-            <p>Pick your event and start practicing roleplay scenarios and test prep.</p>
-          </div>
-          <div class="pathway-line"></div>
-          <div class="pathway-step reveal delay-2">
-            <span class="pathway-num">2</span>
-            <h4>District Conference</h4>
-            <p>Compete regionally against other Illinois chapters to qualify for state.</p>
-          </div>
-          <div class="pathway-line"></div>
-          <div class="pathway-step reveal delay-3">
-            <span class="pathway-num">3</span>
-            <h4>State Career Development Conference</h4>
-            <p>Top competitors advance to Illinois DECA's state-level conference.</p>
-          </div>
-          <div class="pathway-line"></div>
-          <div class="pathway-step reveal delay-4">
-            <span class="pathway-num">4</span>
-            <h4>ICDC</h4>
-            <p>The International Career Development Conference, DECA's premier national event.</p>
+      <div class="pathway-sticky">
+        <div class="container">
+          <h2 class="section-title reveal">The Path to ICDC</h2>
+          <div class="divider"></div>
+          <div class="pathway">
+            <div class="pathway-progress-track">
+              <div class="pathway-progress-fill"></div>
+            </div>
+            <div class="pathway-step reveal delay-1">
+              <span class="pathway-num">1</span>
+              <h4>Chapter Meetings</h4>
+              <p>Pick your event and start practicing roleplay scenarios and test prep.</p>
+            </div>
+            <div class="pathway-line"></div>
+            <div class="pathway-step reveal delay-2">
+              <span class="pathway-num">2</span>
+              <h4>District Conference</h4>
+              <p>Compete regionally against other Illinois chapters to qualify for state.</p>
+            </div>
+            <div class="pathway-line"></div>
+            <div class="pathway-step reveal delay-3">
+              <span class="pathway-num">3</span>
+              <h4>State Career Development Conference</h4>
+              <p>Top competitors advance to Illinois DECA's state-level conference.</p>
+            </div>
+            <div class="pathway-line"></div>
+            <div class="pathway-step reveal delay-4">
+              <span class="pathway-num">4</span>
+              <h4>ICDC</h4>
+              <p>The International Career Development Conference, DECA's premier national event.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -125,9 +130,11 @@
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import { useCardTilt } from '@/composables/useCardTilt'
 import { useParallax } from '@/composables/useParallax'
+import { useScrollProgress } from '@/composables/useScrollProgress'
 
 useScrollReveal()
 useParallax()
+useScrollProgress()
 const { tilt, resetTilt } = useCardTilt()
 
 const clusters = [
@@ -222,10 +229,22 @@ const clusters = [
 }
 
 .pathway-section {
+  --p: 0;
   position: relative;
   background: linear-gradient(160deg, var(--navy-dark), var(--navy));
   color: var(--white);
-  overflow: hidden;
+  overflow: visible; /* position:sticky below needs no clipping ancestor */
+  padding: 0;
+  min-height: 240vh;
+}
+
+.pathway-sticky {
+  position: sticky;
+  top: 70px;
+  height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  padding: 5rem 0;
 }
 
 .pathway-bg {
@@ -245,6 +264,23 @@ const clusters = [
   justify-content: space-between;
   gap: 0.5rem;
   margin-top: 2rem;
+}
+
+.pathway-progress-track {
+  position: absolute;
+  top: 22px;
+  left: 44px;
+  right: 44px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.15);
+  z-index: 0;
+}
+
+.pathway-progress-fill {
+  height: 100%;
+  width: calc(var(--p) * 100%);
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+  transition: width 0.05s linear;
 }
 
 .pathway-step {
@@ -285,12 +321,15 @@ const clusters = [
   flex-shrink: 0;
   width: 60px;
   height: 2px;
-  background: linear-gradient(90deg, var(--gold), rgba(201, 169, 97, 0.2));
   margin-top: 22px;
 }
 
 @media (max-width: 900px) {
+  /* Sticky pinning needs room to breathe; on small screens just let it scroll normally */
+  .pathway-section { min-height: 0; }
+  .pathway-sticky { position: static; height: auto; padding: 4rem 0; }
   .pathway { flex-direction: column; align-items: stretch; }
   .pathway-line { display: none; }
+  .pathway-progress-track { display: none; }
 }
 </style>

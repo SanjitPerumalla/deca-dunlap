@@ -1,7 +1,7 @@
 <template>
   <main>
     <!-- Hero -->
-    <section class="hero">
+    <section class="hero" data-scroll-shrink>
       <div class="hero-bg">
         <div class="blob blob-1" data-parallax="0.15"></div>
         <div class="blob blob-2" data-parallax="-0.1"></div>
@@ -24,22 +24,18 @@
           </div>
         </div>
 
-        <div class="hero-visual reveal-scale delay-2">
-          <div class="ticker-card glass shimmer">
-            <div class="ticker-header">
-              <BrandMark :size="34" />
-              <span>Dunlap DECA</span>
+        <div class="hero-visual reveal-scale delay-2" data-parallax="-0.06">
+          <div class="orbit-showcase">
+            <div class="orbit-ring ring-1"></div>
+            <div class="orbit-ring ring-2"></div>
+            <div class="orbit-ring ring-3"></div>
+            <div class="orbit-core glass shimmer">
+              <img src="/photos/deca-logo.png" alt="DECA Logo" class="orbit-logo" />
             </div>
-            <div class="ticker-row" v-for="(row, i) in tickerRows" :key="i">
-              <span class="ticker-label">{{ row.label }}</span>
-              <div class="ticker-bar-track">
-                <div class="ticker-bar" :style="{ width: row.width, animationDelay: `${i * 0.15}s` }"></div>
-              </div>
-              <span class="ticker-value gold-text">{{ row.value }}</span>
-            </div>
-            <div class="ticker-diamond">
-              <BrandMark :size="54" />
-            </div>
+            <div class="orbit-chip chip-1"><span>Marketing</span></div>
+            <div class="orbit-chip chip-2"><span>Finance</span></div>
+            <div class="orbit-chip chip-3"><span>Hospitality</span></div>
+            <div class="orbit-chip chip-4"><span>Entrepreneurship</span></div>
           </div>
         </div>
       </div>
@@ -147,11 +143,12 @@
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import { useCardTilt } from '@/composables/useCardTilt'
 import { useParallax } from '@/composables/useParallax'
+import { useScrollProgress } from '@/composables/useScrollProgress'
 import AnimatedCounter from '@/components/AnimatedCounter.vue'
-import BrandMark from '@/components/BrandMark.vue'
 
 useScrollReveal()
 useParallax()
+useScrollProgress()
 const { tilt, resetTilt } = useCardTilt()
 
 const eventCategories = [
@@ -159,17 +156,11 @@ const eventCategories = [
   'Entrepreneurship', 'Personal Financial Literacy', 'Business Law',
   'Principles of Business', 'Team Decision Making', 'Integrated Marketing',
 ]
-
-const tickerRows = [
-  { label: 'Marketing', value: '▲', width: '78%' },
-  { label: 'Finance', value: '▲', width: '64%' },
-  { label: 'Hospitality', value: '▲', width: '52%' },
-  { label: 'Entrepreneurship', value: '▲', width: '85%' },
-]
 </script>
 
 <style scoped>
 .hero {
+  --p: 0;
   position: relative;
   min-height: calc(100vh - 70px);
   display: flex;
@@ -186,6 +177,14 @@ const tickerRows = [
   align-items: center;
   gap: 4rem;
   padding: 4rem 2rem;
+  /* Apple-style dissolve as the page scrolls past the hero */
+  opacity: calc(1 - var(--p) * 1.1);
+  transform: scale(calc(1 - var(--p) * 0.1)) translateY(calc(var(--p) * -40px));
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-inner { opacity: 1; transform: none; }
 }
 
 .hero-bg {
@@ -283,75 +282,87 @@ const tickerRows = [
 
 .hero-visual { flex: 1; display: flex; justify-content: center; }
 
-.ticker-card {
+/* ── Orbit showcase ───────────────────────────────────────────────────────── */
+.orbit-showcase {
   position: relative;
-  width: 340px;
-  padding: 1.75rem;
-  border-radius: 20px;
-  background: linear-gradient(160deg, var(--navy-dark), var(--navy));
-  box-shadow: 0 24px 60px rgba(0, 48, 92, 0.35);
-  animation: mark-float 5s ease-in-out infinite;
-  color: var(--white);
-}
-
-.ticker-header {
+  width: 360px;
+  height: 360px;
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 800;
-  margin-bottom: 1.4rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.ticker-row {
-  display: grid;
-  grid-template-columns: 1fr 2fr auto;
-  align-items: center;
-  gap: 0.7rem;
-  margin-bottom: 0.9rem;
-  font-size: 0.85rem;
-}
-
-.ticker-label {
-  color: rgba(255, 255, 255, 0.75);
-  font-weight: 600;
-}
-
-.ticker-bar-track {
-  height: 6px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.12);
-  overflow: hidden;
-}
-
-.ticker-bar {
-  height: 100%;
-  border-radius: 4px;
-  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
-  width: 0;
-  animation: bar-grow 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes bar-grow {
-  from { width: 0 !important; }
-}
-
-.ticker-value {
-  font-weight: 800;
-}
-
-.ticker-diamond {
-  display: flex;
   justify-content: center;
-  margin-top: 1.4rem;
-  opacity: 0.9;
+}
+
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 83, 155, 0.28);
+}
+
+.ring-1 { inset: 0; animation: orbit-spin 34s linear infinite; }
+.ring-2 { inset: 34px; border-color: rgba(201, 169, 97, 0.4); animation: orbit-spin 24s linear infinite reverse; }
+.ring-3 { inset: 68px; animation: orbit-spin 42s linear infinite; }
+
+@keyframes orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+.orbit-core {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 24px 60px rgba(0, 48, 92, 0.3);
+  animation: mark-float 5s ease-in-out infinite;
+  z-index: 2;
+}
+
+.orbit-logo {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
 }
 
 @keyframes mark-float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-14px); }
+}
+
+.orbit-chip {
+  position: absolute;
+  background: var(--white);
+  border: 1px solid #e5e9f0;
+  border-radius: 20px;
+  padding: 0.45rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--navy);
+  box-shadow: 0 10px 24px rgba(0, 83, 155, 0.16);
+  animation: chip-float 4.5s ease-in-out infinite;
+  z-index: 3;
+}
+
+.chip-1 { top: 6%; left: 4%; animation-delay: 0s; }
+.chip-2 { top: 16%; right: -2%; animation-delay: 0.6s; }
+.chip-3 { bottom: 12%; left: -4%; animation-delay: 1.2s; }
+.chip-4 { bottom: 2%; right: 8%; animation-delay: 1.8s; }
+
+@keyframes chip-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring, .orbit-core, .orbit-chip { animation: none; }
+}
+
+@media (max-width: 900px) {
+  .orbit-showcase { width: 260px; height: 260px; }
+  .orbit-core { width: 150px; height: 150px; }
+  .orbit-chip { font-size: 0.68rem; padding: 0.35rem 0.75rem; }
 }
 
 .scroll-cue {

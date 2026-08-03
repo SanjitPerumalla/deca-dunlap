@@ -84,6 +84,46 @@ section {
 .section {
   padding: 5rem 0;
   position: relative;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Ambient glow blobs on every plain section, so the site never reads as flat
+   stacked panels. z-index:0 above traps these within the section (position:
+   relative alone would let a negative z-index child escape to a further-out
+   stacking context). */
+.section::before,
+.section::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  animation: section-blob-float 15s ease-in-out infinite;
+}
+
+.section::before {
+  width: 380px;
+  height: 380px;
+  background: rgba(0, 83, 155, 0.1);
+  top: -140px;
+  left: -120px;
+}
+
+.section::after {
+  width: 320px;
+  height: 320px;
+  background: rgba(201, 169, 97, 0.1);
+  bottom: -120px;
+  right: -100px;
+  animation-duration: 18s;
+  animation-direction: reverse;
+}
+
+@keyframes section-blob-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(3%, 4%) scale(1.08); }
 }
 
 .section-title {
@@ -332,6 +372,7 @@ section {
 @media (prefers-reduced-motion: reduce) {
   .reveal, .reveal-left, .reveal-right, .reveal-scale { opacity: 1; transform: none; transition: none; }
   .shimmer::after { animation: none; display: none; }
+  .section::before, .section::after { animation: none; }
 }
 
 @media (max-width: 900px) {
