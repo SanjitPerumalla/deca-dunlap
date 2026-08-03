@@ -59,8 +59,9 @@ useParallax()
 const { tilt, resetTilt } = useCardTilt()
 
 const officers = [
-  { initials: '[PN]', name: '[President Name]', role: 'President', badgeClass: 'lead', desc: 'Leads chapter meetings, sets the yearly agenda, and represents Dunlap DECA at district and state events.' },
-  { initials: '[VP]', name: '[Vice President Name]', role: 'Vice President', badgeClass: 'lead', desc: 'Supports the president, coordinates competitive event prep, and steps in when the president is unavailable.' },
+  { initials: 'NV', name: 'Nethraa Venkatesh', role: 'Co-President', badgeClass: 'lead', desc: 'Co-leads chapter meetings, sets the yearly agenda, and represents Dunlap DECA at district and state events.' },
+  { initials: 'AS', name: 'Adwita Sharma', role: 'Co-President', badgeClass: 'lead', desc: 'Co-leads chapter meetings, sets the yearly agenda, and represents Dunlap DECA at district and state events.' },
+  { initials: '[VP]', name: '[Vice President Name]', role: 'Vice President', badgeClass: 'lead', desc: 'Supports the presidents, coordinates competitive event prep, and steps in when needed.' },
   { initials: '[SN]', name: '[Secretary Name]', role: 'Secretary', badgeClass: 'lead', desc: 'Keeps meeting notes, tracks membership and attendance, and manages chapter communications.' },
   { initials: '[TN]', name: '[Treasurer Name]', role: 'Treasurer', badgeClass: 'lead', desc: 'Manages chapter dues, fundraising proceeds, and conference travel budgets.' },
   { initials: '[MN]', name: '[VP of Marketing Name]', role: 'VP of Marketing', badgeClass: 'lead', desc: 'Runs chapter social media, this website, and promotion for meetings and fundraisers.' },

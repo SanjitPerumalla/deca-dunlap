@@ -50,7 +50,7 @@ onUnmounted(() => {
 <template>
   <!-- Spinning DECA logo cursor -->
   <div ref="cursorEl" class="cursor-diamond">
-    <img src="/photos/deca-logo.png" alt="" class="cursor-logo" />
+    <img src="/photos/deca-mark.png" alt="" class="cursor-logo" />
   </div>
 
   <!-- Mouse-follow spotlight -->
