@@ -36,7 +36,7 @@
             <li><a href="https://www.deca.org" target="_blank" rel="noopener">National DECA (deca.org)</a></li>
             <li><a href="https://ildeca.org" target="_blank" rel="noopener">Illinois DECA</a></li>
           </ul>
-          <p class="placeholder-note">Contact email is a placeholder — confirm before publishing.</p>
+          <p class="placeholder-note">Contact email is a placeholder. Confirm before publishing.</p>
         </div>
       </div>
 
@@ -55,6 +55,8 @@ import BrandMark from './BrandMark.vue'
 <style scoped>
 .footer {
   background-color: var(--navy-dark);
+  background-image: var(--diamonds-gold);
+  background-size: 64px 64px;
   color: rgba(255, 255, 255, 0.85);
   padding: 4rem 0 2rem;
   margin-top: auto;

@@ -2,6 +2,7 @@
   <main>
     <section class="page-header">
       <div class="header-bg" data-parallax="0.1"></div>
+      <div class="header-blob" data-parallax="0.05"></div>
       <div class="container">
         <span class="eyebrow reveal">Leadership</span>
         <h1 class="reveal">Officers</h1>
@@ -30,7 +31,7 @@
           </div>
         </div>
         <p class="placeholder-note reveal">
-          Officer names shown here are placeholders — replace with the chapter's actual officer roster before publishing.
+          Officer names shown here are placeholders. Replace with the chapter's actual officer roster before publishing.
         </p>
       </div>
     </section>
@@ -64,7 +65,7 @@ const officers = [
   { initials: '[TN]', name: '[Treasurer Name]', role: 'Treasurer', badgeClass: 'lead', desc: 'Manages chapter dues, fundraising proceeds, and conference travel budgets.' },
   { initials: '[MN]', name: '[VP of Marketing Name]', role: 'VP of Marketing', badgeClass: 'lead', desc: 'Runs chapter social media, this website, and promotion for meetings and fundraisers.' },
   { initials: '[CN]', name: '[Community Service Chair Name]', role: 'Community Service Chair', badgeClass: 'lead', desc: 'Organizes chapter volunteer projects and community partnerships.' },
-  { initials: 'A', name: 'Chapter Advisor', role: 'Faculty Advisor', badgeClass: 'advisor', desc: '[Advisor Name] oversees the chapter and coordinates with Dunlap High School administration.' },
+  { initials: 'MW', name: 'Mrs. Woodard', role: 'Faculty Advisor', badgeClass: 'advisor', desc: 'Mrs. Woodard oversees the chapter and coordinates with Dunlap High School administration.' },
 ]
 </script>
 
@@ -72,6 +73,8 @@ const officers = [
 .page-header {
   position: relative;
   background-color: var(--navy);
+  background-image: var(--diamonds-gold);
+  background-size: 64px 64px;
   color: var(--white);
   padding: 5rem 0 4rem;
   text-align: center;
@@ -172,6 +175,8 @@ const officers = [
 
 .cta-section {
   background-color: var(--navy);
+  background-image: var(--diamonds-gold);
+  background-size: 64px 64px;
   color: var(--white);
 }
 

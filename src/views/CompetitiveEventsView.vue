@@ -2,6 +2,7 @@
   <main>
     <section class="page-header">
       <div class="header-bg" data-parallax="0.1"></div>
+      <div class="header-blob" data-parallax="0.05"></div>
       <div class="container">
         <span class="eyebrow reveal">Compete</span>
         <h1 class="reveal">Competitive Events</h1>
@@ -30,7 +31,7 @@
             @mousemove="tilt"
             @mouseleave="resetTilt"
           >
-            <div class="cluster-icon">{{ cluster.icon }}</div>
+            <div class="cluster-icon"></div>
             <h3>{{ cluster.name }}</h3>
             <p class="card-text">{{ cluster.desc }}</p>
           </div>
@@ -130,12 +131,12 @@ useParallax()
 const { tilt, resetTilt } = useCardTilt()
 
 const clusters = [
-  { icon: '📈', name: 'Marketing', desc: 'Advertising, retail merchandising, sports & entertainment marketing, and marketing management.' },
-  { icon: '💰', name: 'Finance', desc: 'Accounting, financial services, banking, and personal financial literacy.' },
-  { icon: '🏨', name: 'Hospitality & Tourism', desc: 'Hotel and lodging management, restaurant and food service, quick serve, and travel & tourism.' },
-  { icon: '💼', name: 'Business Management', desc: 'Human resources, operations, and business administration core concepts.' },
-  { icon: '🚀', name: 'Entrepreneurship', desc: 'Innovation plans, startup planning, and independent business venture development.' },
-  { icon: '⚖️', name: 'Business Law & Admin', desc: 'Principles of business, business law, and administrative core knowledge.' },
+  { name: 'Marketing', desc: 'Advertising, retail merchandising, sports & entertainment marketing, and marketing management.' },
+  { name: 'Finance', desc: 'Accounting, financial services, banking, and personal financial literacy.' },
+  { name: 'Hospitality & Tourism', desc: 'Hotel and lodging management, restaurant and food service, quick serve, and travel & tourism.' },
+  { name: 'Business Management', desc: 'Human resources, operations, and business administration core concepts.' },
+  { name: 'Entrepreneurship', desc: 'Innovation plans, startup planning, and independent business venture development.' },
+  { name: 'Business Law & Admin', desc: 'Principles of business, business law, and administrative core knowledge.' },
 ]
 </script>
 
@@ -143,6 +144,8 @@ const clusters = [
 .page-header {
   position: relative;
   background-color: var(--navy);
+  background-image: var(--diamonds-gold);
+  background-size: 64px 64px;
   color: var(--white);
   padding: 5rem 0 4rem;
   text-align: center;
@@ -172,8 +175,11 @@ const clusters = [
 }
 
 .cluster-icon {
-  font-size: 2rem;
-  margin-bottom: 0.8rem;
+  width: 20px;
+  height: 20px;
+  margin-bottom: 1.2rem;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+  transform: rotate(45deg);
 }
 
 .card-text {
@@ -184,6 +190,8 @@ const clusters = [
 
 .alt-bg {
   background-color: var(--gray-light);
+  background-image: var(--diamonds-navy);
+  background-size: 64px 64px;
 }
 
 .format-card {

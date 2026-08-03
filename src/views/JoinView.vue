@@ -2,6 +2,7 @@
   <main>
     <section class="page-header">
       <div class="header-bg" data-parallax="0.1"></div>
+      <div class="header-blob" data-parallax="0.05"></div>
       <div class="container">
         <span class="eyebrow reveal">Join Us</span>
         <h1 class="reveal">Become a member today!</h1>
@@ -22,7 +23,7 @@
               <span class="step-num">1</span>
               <div>
                 <h4>Come to a meeting</h4>
-                <p>Meetings are held [Day] at [Time] in [Room], [frequency — e.g. weekly].</p>
+                <p>Meetings are held in Mrs. Woodard's room. Room number and meeting time to be announced.</p>
               </div>
             </li>
             <li>
@@ -36,7 +37,7 @@
               <span class="step-num">3</span>
               <div>
                 <h4>Pay chapter dues</h4>
-                <p>Dues: $[Amount] (covers DECA membership and conference registration).</p>
+                <p>Dues: TBD (covers DECA membership and conference registration).</p>
               </div>
             </li>
           </ol>
@@ -47,15 +48,15 @@
           <ul class="info-list">
             <li>
               <span class="info-label">Advisor</span>
-              <span class="info-value">[Advisor Name]</span>
+              <span class="info-value">Mrs. Woodard</span>
             </li>
             <li>
               <span class="info-label">Meetings</span>
-              <span class="info-value">[Day], [Time] — Room [XXX]</span>
+              <span class="info-value">Mrs. Woodard's room (room TBD)</span>
             </li>
             <li>
               <span class="info-label">Dues</span>
-              <span class="info-value">$[Amount] / year</span>
+              <span class="info-value">TBD</span>
             </li>
             <li>
               <span class="info-label">Contact</span>
@@ -86,6 +87,8 @@ useParallax()
 .page-header {
   position: relative;
   background-color: var(--navy);
+  background-image: var(--diamonds-gold);
+  background-size: 64px 64px;
   color: var(--white);
   padding: 5rem 0 4rem;
   text-align: center;

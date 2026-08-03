@@ -2,6 +2,7 @@
   <main>
     <section class="page-header">
       <div class="header-bg" data-parallax="0.1"></div>
+      <div class="header-blob" data-parallax="0.05"></div>
       <div class="container">
         <span class="eyebrow reveal">About Us</span>
         <h1 class="reveal">What is DECA?</h1>
@@ -114,6 +115,8 @@ const { tilt, resetTilt } = useCardTilt()
 .page-header {
   position: relative;
   background-color: var(--navy);
+  background-image: var(--diamonds-gold);
+  background-size: 64px 64px;
   color: var(--white);
   padding: 5rem 0 4rem;
   text-align: center;
@@ -185,6 +188,8 @@ const { tilt, resetTilt } = useCardTilt()
 
 .alt-bg {
   background-color: var(--gray-light);
+  background-image: var(--diamonds-navy);
+  background-size: 64px 64px;
 }
 
 .card-text {

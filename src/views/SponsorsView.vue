@@ -2,6 +2,7 @@
   <main>
     <section class="page-header">
       <div class="header-bg" data-parallax="0.1"></div>
+      <div class="header-blob" data-parallax="0.05"></div>
       <div class="container">
         <span class="eyebrow reveal">Community Support</span>
         <h1 class="reveal">Our Sponsors</h1>
@@ -38,7 +39,7 @@
           </div>
         </div>
         <p class="placeholder-note reveal">
-          Sponsorship amounts are placeholders — set real tier pricing before publishing.
+          Sponsorship amounts are placeholders. Set real tier pricing before publishing.
         </p>
       </div>
     </section>
@@ -48,7 +49,7 @@
         <h2 class="section-title reveal">Thank You to Our Sponsors</h2>
         <div class="divider"></div>
         <p class="section-subtitle reveal">
-          Placeholder slots below — swap in real sponsor names and logos as
+          Placeholder slots below. Swap in real sponsor names and logos as
           partnerships are confirmed.
         </p>
         <div class="grid-4 sponsor-grid">
@@ -92,6 +93,8 @@ const tiers = [
 .page-header {
   position: relative;
   background-color: var(--navy);
+  background-image: var(--diamonds-gold);
+  background-size: 64px 64px;
   color: var(--white);
   padding: 5rem 0 4rem;
   text-align: center;
@@ -195,6 +198,8 @@ const tiers = [
 
 .alt-bg {
   background-color: var(--gray-light);
+  background-image: var(--diamonds-navy);
+  background-size: 64px 64px;
 }
 
 .sponsor-grid {
@@ -230,6 +235,8 @@ const tiers = [
 
 .cta-section {
   background-color: var(--navy);
+  background-image: var(--diamonds-gold);
+  background-size: 64px 64px;
   color: var(--white);
 }
 

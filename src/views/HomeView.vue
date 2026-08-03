@@ -71,7 +71,7 @@
         </p>
         <div class="grid-3">
           <div class="card reveal delay-1" @mousemove="tilt" @mouseleave="resetTilt">
-            <div class="card-icon">📊</div>
+            <div class="card-icon"></div>
             <h3>Compete in Business</h3>
             <p class="card-text">
               Choose from dozens of competitive events across marketing, finance,
@@ -80,7 +80,7 @@
             </p>
           </div>
           <div class="card reveal delay-2" @mousemove="tilt" @mouseleave="resetTilt">
-            <div class="card-icon">🤝</div>
+            <div class="card-icon"></div>
             <h3>Build Real Skills</h3>
             <p class="card-text">
               Practice public speaking, financial literacy, and professional
@@ -89,7 +89,7 @@
             </p>
           </div>
           <div class="card reveal delay-3" @mousemove="tilt" @mouseleave="resetTilt">
-            <div class="card-icon">🏆</div>
+            <div class="card-icon"></div>
             <h3>Lead & Grow</h3>
             <p class="card-text">
               Step into officer and committee roles, run chapter projects, and
@@ -122,7 +122,7 @@
           <span class="stat-label">Dunlap High School Chapter</span>
         </div>
         <p class="stats-note reveal delay-4">
-          * Figures shown are placeholders — replace with the chapter's real numbers before publishing.
+          * Figures shown are placeholders. Replace with the chapter's real numbers before publishing.
         </p>
       </div>
     </section>
@@ -426,8 +426,11 @@ const tickerRows = [
 }
 
 .card-icon {
-  font-size: 2rem;
-  margin-bottom: 0.8rem;
+  width: 20px;
+  height: 20px;
+  margin-bottom: 1.2rem;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+  transform: rotate(45deg);
 }
 
 .card-text {
@@ -490,7 +493,9 @@ const tickerRows = [
 
 /* ── CTA ──────────────────────────────────────────────────────────────────── */
 .cta-section {
-  background: var(--gray-light);
+  background-color: var(--gray-light);
+  background-image: var(--diamonds-navy);
+  background-size: 64px 64px;
 }
 
 .cta-inner {
