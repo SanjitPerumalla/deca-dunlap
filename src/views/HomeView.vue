@@ -30,7 +30,7 @@
             <div class="orbit-ring ring-2"></div>
             <div class="orbit-ring ring-3"></div>
             <div class="orbit-core glass shimmer">
-              <img src="/photos/deca-logo.png" alt="DECA Logo" class="orbit-logo" />
+              <img :src="decaLogo" alt="DECA Logo" class="orbit-logo" />
             </div>
             <div class="orbit-chip chip-1"><span>Marketing</span></div>
             <div class="orbit-chip chip-2"><span>Finance</span></div>
@@ -145,6 +145,7 @@ import { useCardTilt } from '@/composables/useCardTilt'
 import { useParallax } from '@/composables/useParallax'
 import { useScrollProgress } from '@/composables/useScrollProgress'
 import AnimatedCounter from '@/components/AnimatedCounter.vue'
+import decaLogo from '@/assets/deca-logo.png'
 
 useScrollReveal()
 useParallax()

@@ -1,10 +1,12 @@
 <template>
   <div class="brand-badge" :style="{ width: size + 'px', height: size + 'px' }">
-    <img src="/photos/deca-logo.png" alt="DECA Logo" />
+    <img :src="decaLogo" alt="DECA Logo" />
   </div>
 </template>
 
 <script setup>
+import decaLogo from '@/assets/deca-logo.png'
+
 defineProps({
   size: { type: [Number, String], default: 40 },
 })

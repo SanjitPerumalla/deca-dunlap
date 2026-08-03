@@ -2,6 +2,7 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import NavBar from './components/NavBar.vue'
 import FooterSection from './components/FooterSection.vue'
+import decaMark from './assets/deca-mark.png'
 
 // ── Diamond cursor + spotlight ────────────────────────────────────────────────
 // Driven by direct DOM writes inside a single rAF callback, bypassing Vue
@@ -50,7 +51,7 @@ onUnmounted(() => {
 <template>
   <!-- Spinning DECA logo cursor -->
   <div ref="cursorEl" class="cursor-diamond">
-    <img src="/photos/deca-mark.png" alt="" class="cursor-logo" />
+    <img :src="decaMark" alt="" class="cursor-logo" />
   </div>
 
   <!-- Mouse-follow spotlight -->
